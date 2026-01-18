@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAZZEN TOP UP GAME</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+body{
+  margin:0;
+  background:#0b0f1a;
+  color:#fff;
+}
+header{
+  padding:20px;
+  text-align:center;
+  background:linear-gradient(135deg,#1f6cff,#8b5cff);
+}
+header h1{
+  margin:0;
+  font-size:24px;
+}
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:20px;
+}
+.game-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:15px;
+}
+.game{
+  background:#131a2a;
+  padding:15px;
+  border-radius:10px;
+  text-align:center;
+}
+.game img{
+  width:50px;
+  height:50px;
+  object-fit:contain;
+  margin-bottom:10px;
+}
+.form-box{
+  margin-top:30px;
+  background:#131a2a;
+  padding:20px;
+  border-radius:12px;
+}
+.form-box h2{
+  margin-top:0;
+}
+input, select, button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:8px;
+  font-size:14px;
+}
+input, select{
+  background:#0b0f1a;
+  color:#fff;
+}
+button{
+  background:linear-gradient(135deg,#1f6cff,#8b5cff);
+  color:#fff;
+  cursor:pointer;
+}
+footer{
+  text-align:center;
+  padding:15px;
+  font-size:12px;
+  color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>NAZZEN TOP UP ALL GAME</h1>
+  <p>Cepat • Aman • Otomatis</p>
+</header>
+
+<div class="container">
+
+  <div class="game-list">
+    <div class="game"><img src="1.png"><div>Mobile Legends</div></div>
+    <div class="game"><img src="2.png"><div>Free Fire</div></div>
+    <div class="game"><img src="3.png"><div>PUBG Mobile</div></div>
+    <div class="game"><img src="4.png"><div>Genshin Impact</div></div>
+    <div class="game"><img src="5.png"><div>Valorant</div></div>
+    <div class="game"><img src="6.png"><div>Call of Duty</div></div>
+  </div>
+
+  <div class="form-box">
+    <h2>Form Top Up</h2>
+
+    <select id="game">
+      <option>Pilih Game</option>
+      <option>Mobile Legends</option>
+      <option>Free Fire</option>
+      <option>PUBG Mobile</option>
+      <option>Genshin Impact</option>
+      <option>Valorant</option>
+      <option>Call of Duty</option>
+    </select>
+
+    <input type="text" id="userid" placeholder="User ID / Player ID">
+    <input type="text" id="server" placeholder="Server (jika ada)">
+
+    <select id="nominal">
+      <option>Pilih Nominal</option>
+      <option>50 Diamonds</option>
+      <option>100 Diamonds</option>
+      <option>250 Diamonds</option>
+      <option>500 Diamonds</option>
+      <option>1000 Diamonds</option>
+    </select>
+
+    <select id="payment">
+      <option>Metode Pembayaran</option>
+      <option>DANA</option>
+      <option>OVO</option>
+      <option>GoPay</option>
+      <option>QRIS</option>
+      <option>Transfer Bank</option>
+    </select>
+
+    <button onclick="orderWA()">Order Sekarang</button>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 ZIPER TOP UP • All Rights Reserved
+</footer>
+
+<script>
+function orderWA(){
+  const game = document.getElementById("game").value;
+  const userId = document.getElementById("userid").value;
+  const server = document.getElementById("server").value;
+  const nominal = document.getElementById("nominal").value;
+  const payment = document.getElementById("payment").value;
+
+  if(
+    game === "Pilih Game" ||
+    nominal === "Pilih Nominal" ||
+    payment === "Metode Pembayaran" ||
+    userId === ""
+  ){
+    alert("Lengkapi data dulu.");
+    return;
+  }
+
+  const noWA = "62881010058456"; // GANTI KE NOMOR LU
+  const pesan =
+`TOP UP GAME
+
+Game: ${game}
+User ID: ${userId}
+Server: ${server || "-"}
+Nominal: ${nominal}
+Pembayaran: ${payment}`;
+
+  const url = "https://wa.me/qr/TQKN6RIAM56ZC1?text=" + encodeURIComponent(pesan);
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
